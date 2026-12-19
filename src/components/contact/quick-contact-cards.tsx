@@ -5,13 +5,13 @@ import { Code, Users, Briefcase, Globe } from "lucide-react";
 
 const CARDS = [
     {
-        title: "Need a Website?",
-        description: "Let's discuss your project.",
+        title: "Need Smart Contracts?",
+        description: "Stellar, Starknet, and EVM development.",
         icon: <Code className="w-5 h-5 text-blue-500" />
     },
     {
-        title: "Looking for an Intern?",
-        description: "I'm always excited to learn and contribute.",
+        title: "Building a Backend?",
+        description: "Rust, Axum, PostgreSQL, and protocol APIs.",
         icon: <Users className="w-5 h-5 text-emerald-500" />
     },
     {
@@ -20,8 +20,8 @@ const CARDS = [
         icon: <Briefcase className="w-5 h-5 text-amber-500" />
     },
     {
-        title: "Open Source Collaboration?",
-        description: "I'm happy to contribute.",
+        title: "Stellar Community?",
+        description: "Connect with me as a Stellar India Ambassador.",
         icon: <Globe className="w-5 h-5 text-purple-500" />
     }
 ];

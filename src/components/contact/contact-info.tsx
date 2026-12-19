@@ -85,9 +85,9 @@ export function ContactInfo() {
                 
                 <ul className="flex flex-col gap-3">
                     {[
-                        "Internships",
+                        "Blockchain Development",
                         "Hackathons",
-                        "Open Source",
+                        "Open Source & Stellar Community",
                         "Freelance",
                         "Startup Collaborations"
                     ].map((item, i) => (

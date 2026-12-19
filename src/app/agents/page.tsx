@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from "react";
 import BlurFade from "@/components/magicui/blur-fade";
+import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import { ChevronDown, ChevronRight, Send } from "lucide-react";
 
@@ -68,13 +69,17 @@ const SIGNALS = EDGES.map((e, i) => ({
 }));
 
 // ── Q&A Data ────────────────────────────────────────────────────────────────
+const projectOverview = DATA.projects.map(project => `${project.title}: ${project.description}`).join(" / ");
+const workOverview = DATA.work.map(work => `${work.title} at ${work.company} (${work.start}–${work.end})`).join(" / ");
+const projectUrls = DATA.projects.flatMap(project => project.links.filter(link => link.type !== "Source").map(link => `${project.title}: ${link.href}`));
+
 const AGENTS: Record<string, { label: string; qa: { q: string; a: string }[] }> = {
   builder: {
     label: "Builder",
     qa: [
-      { q: "What projects have you built?", a: "4 projects — Trustless-OSS (GitHub bounty platform that auto-releases USDC via Trustless Work escrow), Alien Protocol (RWA-backed lending on Stellar/Soroban), NFXP (ERC-721 NFT marketplace with IPFS), Charity Chain (transparent NGO crowdfunding in Solidity). Most are live or in active development." },
-      { q: "What's your tech stack?", a: "Cairo, Rust, and Solidity for smart contracts / TypeScript, Node.js, Axum, and Express for backends / Next.js and React on the frontend / PostgreSQL, Redis, Docker, Foundry, and Stellar SDK. Comfortable across contracts and production backends." },
-      { q: "Any live demos?", a: "www.trustless-oss.xyz → Trustless-OSS / www.alien-protocol.xyz → Alien Protocol. NFXP and Charity Chain are on GitHub." },
+      { q: "What projects have you built?", a: projectOverview },
+      { q: "What's your tech stack?", a: DATA.skills.map(skill => skill.name).join(", ") },
+      { q: "Any live demos?", a: projectUrls.join(" / ") },
       { q: "What are you building now?", a: "Alien Protocol (RWA-backed lending on Stellar with Chainlink oracles) and ongoing work on Trustless-OSS (USDC bounty escrow on pull-request merge). Open-source contract work across Starknet and Stellar in parallel." },
     ],
   },
@@ -90,8 +95,8 @@ const AGENTS: Record<string, { label: string; qa: { q: string; a: string }[] }> 
   career: {
     label: "Career",
     qa: [
-      { q: "Where have you worked?", a: "Open source blockchain contributor (Aug 2024–present) / Starknet Fellowship at OnlyDust (Aug–Sept 2025) / Blockchain Developer Intern at Altibbe Health, Hyderabad (May–June 2025). 20+ months contributing across Starknet, Stellar, and EVM." },
-      { q: "What's your strongest skill?", a: "Smart contracts + backend integrations — Cairo, Rust, Solidity, gas optimization, and production APIs. Comfortable shipping DeFi, NFT, RWA, and cross-chain systems." },
+      { q: "Where have you worked?", a: workOverview },
+      { q: "What's your strongest skill?", a: "Smart contracts + backend integrations — Cairo, Rust, Solidity, gas optimization, and production APIs. Comfortable shipping DeFi, NFT, RWA tokenization, and production backend systems." },
       { q: "Are you open to opportunities?", a: "Always open to the right thing. Remote preferred, interesting problems only. Reach me at ryzen4540@gmail.com or linkedin.com/in/ryzen-xp." },
       { q: "What's your biggest win?", a: "Most Innovative Idea Award at Boundless x Trustless Work Hackathon for Trustless OSS, plus a 30% gas reduction on production Solidity contracts at Altibbe." },
     ],
@@ -100,17 +105,17 @@ const AGENTS: Record<string, { label: string; qa: { q: string; a: string }[] }> 
 
 // ── Intent engine ────────────────────────────────────────────────────────────
 const P = {
-  name: "Sandeep Chauhan",
+  name: DATA.name,
   role: "blockchain developer specializing in backend and smart contract development across Starknet, Stellar, and EVM",
-  email: "ryzen4540@gmail.com",
+  email: DATA.contact.email,
   linkedin: "linkedin.com/in/ryzen-xp",
   github: "github.com/ryzen-xp",
-  projects: ["Trustless-OSS", "Alien Protocol", "NFXP NFT Marketplace", "Charity Chain"],
+  projects: DATA.projects.map(project => project.title),
   activeBuilds: ["Alien Protocol", "Trustless-OSS"],
-  liveUrls: ["www.trustless-oss.xyz → Trustless-OSS", "www.alien-protocol.xyz → Alien Protocol"],
-  currentRoles: ["Open Source Blockchain Contributor (Aug 2024–present)", "Starknet Fellowship at OnlyDust (Aug–Sept 2025)"],
+  liveUrls: projectUrls,
+  currentRoles: DATA.work.filter(work => work.end === "Present").map(work => `${work.title} at ${work.company} (${work.start}–present)`),
   openSource: ["Starknet", "Stellar", "EVM"],
-  stack: ["TypeScript", "Solidity", "Rust", "Cairo", "Node.js", "Next.js", "PostgreSQL", "Docker"],
+  stack: DATA.skills.map(skill => skill.name),
   researchCount: 13,
   researchUrl: "/research",
   bookTitle: "The Agent Systems Handbook",
@@ -154,7 +159,7 @@ const INTENTS: Intent[] = [
     weight: 1,
     templates: [
       () => `${P.projects.length} projects — ${rndN(P.projects, 3).join(", ")}, and more. Highlights: Trustless-OSS (GitHub bounty platform with USDC escrow), Alien Protocol (RWA lending on Stellar), NFXP (ERC-721 marketplace). Most are live or in active development.`,
-      () => `Recent builds: Trustless-OSS → automated USDC bounty release on PR merge / Alien Protocol → RWA-backed lending on Soroban / NFXP → ERC-721 mint and marketplace / Charity Chain → NGO crowdfunding in Solidity. Stack varies per project.`,
+      () => `Recent builds: Trustless-OSS → automated USDC bounty release on PR merge / Alien Protocol → RWA-backed lending on Soroban / NFXP → ERC-721 mint and marketplace / Toss Backend → Rust/Axum bounty and escrow APIs with Supabase authentication and Redis/BullMQ jobs. Stack varies per project.`,
       () => `I've shipped ${P.projects.length} projects across contracts and backends. Strongest: Trustless-OSS (Soroban + Axum + Next.js), Alien Protocol (RWA lending), NFXP (Solidity + Foundry). Active on ${rndN(P.activeBuilds, 2).join(" + ")} right now.`,
     ],
   },
@@ -176,7 +181,7 @@ const INTENTS: Intent[] = [
     weight: 1,
     templates: [
       () => `Live: ${P.liveUrls.join(" / ")}. ${rnd(P.activeBuilds)} is still moving fast.`,
-      () => `Live now: ${P.liveUrls.join(" — ")}. NFXP and Charity Chain are on GitHub if you want the source.`,
+      () => `Live now: ${P.liveUrls.join(" — ")}. Source repositories for all four projects are linked on the homepage.`,
     ],
   },
   {
@@ -232,11 +237,11 @@ const INTENTS: Intent[] = [
   },
   {
     id: "work", agentId: "career",
-    tokens: ["work", "job", "intern", "company", "experience", "employ", "role", "position", "career"],
+    tokens: ["ambassador", "community", "work", "job", "intern", "company", "experience", "employ", "role", "position", "career"],
     phrases: ["where have you worked", "work history", "your experience", "work experience"],
     weight: 1,
     templates: [
-      () => `Timeline: Open source blockchain contributor (Aug 2024–present) / Starknet Fellowship at OnlyDust (Aug–Sept 2025) / Blockchain Developer Intern at Altibbe Health, Hyderabad (May–June 2025).`,
+      () => workOverview,
       () => `Roles: ${P.currentRoles[0]}, plus ${rnd(["Starknet Fellowship at OnlyDust", "Blockchain intern at Altibbe Health", "open source work on " + P.openSource.join(" and ")])}. Mix of fellowship, internship, and open source.`,
     ],
   },
@@ -246,7 +251,7 @@ const INTENTS: Intent[] = [
     phrases: ["what are you good at", "your strengths", "strongest skill", "best at"],
     weight: 1,
     templates: [
-      () => `Smart contracts + backend integrations. Cairo, Rust, Solidity, gas optimization, and production APIs. Can ship DeFi, NFT, RWA, and cross-chain systems.`,
+      () => `Smart contracts + backend integrations. Cairo, Rust, Solidity, gas optimization, and production APIs. Can ship DeFi, NFT, RWA tokenization, and production backend systems.`,
       () => `Strongest in: contract design, gas optimization, protocol backends, open-source contribution workflows. Comfortable across ${rndN(P.stack, 4).join(", ")}. Ship fast, maintain quality.`,
       () => `Contracts first, but backend capable. Best at writing contracts that stay cheap and APIs that don't break. ${rnd(P.stack)} is probably my favourite right now.`,
     ],

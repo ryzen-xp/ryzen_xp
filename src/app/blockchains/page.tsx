@@ -6,9 +6,9 @@ import BlurFade from "@/components/magicui/blur-fade";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: `Blockchains | ${DATA.name}`,
+  title: "Blockchains",
   description:
-    "Chains I build on most — Stellar, Starknet, Ethereum, Base, and Polygon.",
+    "Chains I build on most — Stellar, Starknet, Ethereum, Polygon, BNB Chain, and Base.",
 };
 
 const BLUR_FADE_DELAY = 0.04;
@@ -46,8 +46,9 @@ export default function BlockchainsPage() {
               <p className="text-muted-foreground md:text-lg/relaxed text-balance text-center max-w-2xl">
                 These are the chains I build on day to day. Most of my time is on
                 Stellar and Starknet — smart contracts, protocol backends, and
-                open-source tooling. I also ship across Ethereum and EVM L2s
-                like Base and Polygon.
+                open-source tooling, alongside community outreach as a Stellar India
+                Ambassador. My EVM toolkit spans Ethereum, Polygon, BNB Chain,
+                and Base.
               </p>
             </div>
           </div>
@@ -111,13 +112,13 @@ function ChainCard({
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex h-24 w-full max-w-[280px] items-center justify-center overflow-hidden">
-          <img
+          {chain.logoUrl ? <img
             src={chain.logoUrl}
             alt={chain.name}
             className={`h-16 w-auto max-w-full object-contain ${
               "invertInDark" in chain && chain.invertInDark ? "dark:invert" : ""
             }`}
-          />
+          /> : <span className="text-2xl font-bold text-foreground">BNB Chain</span>}
         </div>
         <span className="text-[10px] uppercase tracking-wider text-muted-foreground border border-border rounded-full px-2.5 py-1 shrink-0">
           {chain.focus}

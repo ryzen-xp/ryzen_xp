@@ -11,13 +11,14 @@ import { Docker } from "@/components/ui/svgs/docker";
 export const DATA = {
   name: "Sandeep Chauhan",
   initials: "SC",
+  resumeUrl: "/Sandeep_Chauhan_0x9_mask.pdf",
   url: "https://sandeepchauhan.vercel.app",
   location: "Kanpur, India",
   locationLink: "https://www.google.com/maps/place/Kanpur",
   description:
-    "Blockchain Developer specializing in backend and smart contract development across Starknet, Stellar, and EVM ecosystems using Cairo, Rust, and Solidity.",
+    "Blockchain Developer and Stellar India Ambassador building smart contracts and backend systems across Stellar, Starknet, and EVM with Rust, Cairo, and Solidity.",
   summary:
-    "Blockchain Developer and Computer Science graduate from Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur, specializing in backend and smart contract development across Starknet, Stellar, and EVM ecosystems using Cairo, Rust, and Solidity. Proven track record with 20+ months of open-source contributions, a 30% gas cost reduction in production smart contracts, and an award-winning hackathon build. Experienced in building DeFi protocols, NFT platforms, RWA tokenization, RWA lending, CCTP, upgradeable contracts, cross-chain systems, and production-grade backend systems.",
+    "Blockchain Developer and Computer Science graduate from Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur, specializing in backend and smart contract development across Starknet, Stellar, and EVM ecosystems using Cairo, Rust, and Solidity. Proven track record with 20+ months of open-source contributions, a 30% gas cost reduction in production smart contracts, and an award-winning hackathon build. Experienced in building DeFi protocols, NFT platforms, real-world asset (RWA) tokenization, and production-grade backend systems. As a Stellar India Ambassador, I connect developers and blockchain enthusiasts and support local ecosystem outreach.",
   avatarUrl: "/me.png",
   spotifyPlaylistUrl: "https://open.spotify.com/playlist/77SfoFRDHeoiRXeOxWYMBZ",
   skills: [
@@ -26,18 +27,27 @@ export const DATA = {
     { name: "JavaScript", icon: Javascript },
     { name: "Solidity", logoUrl: "/skills/solidity.png", invertInDark: true },
     { name: "Cairo", logoUrl: "/skills/cairo.png" },
-    { name: "C++", icon: Icons.terminal },
     { name: "Node.js", icon: Nodejs },
     { name: "Axum", logoUrl: "/skills/axum.png", invertInDark: true },
     { name: "PostgreSQL", icon: Postgresql },
     { name: "React", icon: ReactLight },
     { name: "Next.js", icon: NextjsIconDark },
     { name: "Docker", icon: Docker },
+    { name: "ToastyORM" },
+    { name: "Express" },
+    { name: "SQLx" },
+    { name: "SQL" },
+    { name: "Redis" },
+    { name: "BullMQ" },
+    { name: "Sn-forge" },
+    { name: "Git" },
+    { name: "Linux" },
     { name: "Foundry", logoUrl: "/skills/foundry.png" },
     { name: "Web3.js", logoUrl: "/skills/web3js.png" },
     { name: "Starknet.js", logoUrl: "/skills/starknetjs.png" },
-    { name: "stellar-sdk", logoUrl: "/skills/stellar-sdk.png", invertInDark: true },
+    { name: "Stellar SDK", logoUrl: "/skills/stellar-sdk.png", invertInDark: true },
   ],
+  tokenStandards: ["ERC-20", "ERC-721", "ERC-1155", "ERC-4626", "SEP-40", "SEP-41", "SAC"],
   blockchains: [
     {
       name: "Stellar",
@@ -62,7 +72,7 @@ export const DATA = {
       href: "https://ethereum.org",
       focus: "Active",
       description:
-        "Solidity development with Foundry and Hardhat — NFT marketplaces, crowdfunding contracts, gas optimization, and upgradeable patterns.",
+        "Solidity development with Foundry, OpenZeppelin, and Web3.js — ERC-721 NFT marketplaces, IPFS metadata, and production contract gas optimization.",
     },
     {
       name: "Base",
@@ -80,6 +90,14 @@ export const DATA = {
       description:
         "EVM sidechain deployments for NFT and DeFi experiments with Solidity, Web3.js, and OpenZeppelin.",
     },
+    {
+      name: "BNB Chain",
+      logoUrl: "",
+      href: "https://www.bnbchain.org",
+      focus: "Active",
+      description:
+        "Part of my EVM toolkit for Solidity smart contract development alongside Ethereum, Polygon, and Base.",
+    },
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
@@ -93,7 +111,7 @@ export const DATA = {
   ],
   contact: {
     email: "ryzen4540@gmail.com",
-    tel: "+91-9918774492",
+    tel: "+91-99187744XX",
     social: {
       GitHub: {
         name: "GitHub",
@@ -135,6 +153,18 @@ export const DATA = {
   },
 
   work: [
+    {
+      company: "Stellar India",
+      href: "https://stellar.org",
+      badges: ["Ambassador"],
+      location: "India",
+      title: "Stellar India Ambassador",
+      logoUrl: "/chains/stellar.png",
+      start: "Nov 2026",
+      end: "Present",
+      description:
+        "Build the local Stellar community by connecting developers and blockchain enthusiasts. Support local outreach to grow awareness of Stellar and participation in its ecosystem.",
+    },
     {
       company: "Open Source",
       href: "https://github.com/ryzen-xp",
@@ -186,7 +216,7 @@ export const DATA = {
     {
       title: "Trustless-OSS",
       href: "https://github.com/Trustless-OSS/Trustless-OSS",
-      dates: "2026 - Present",
+      dates: "Featured project",
       active: true,
       description:
         "GitHub-integrated bounty platform that auto-releases USDC rewards via Trustless Work escrow on pull-request merge. Implemented GitHub webhook handling, issue-label parsing, and a bot command system for bounty management using Soroban, Rust, Next.js, Axum, Postgres, Redis, BullMQ, and TypeScript.",
@@ -196,7 +226,9 @@ export const DATA = {
         "Rust",
         "Soroban",
         "Axum",
-        "PostgreSQL"
+        "PostgreSQL",
+        "Redis",
+        "BullMQ"
       ],
       links: [
         {
@@ -216,7 +248,7 @@ export const DATA = {
     {
       title: "Alien Protocol",
       href: "https://github.com/Alien-Protocol",
-      dates: "2026 - Present",
+      dates: "In development",
       active: true,
       description:
         "Building an RWA-backed lending protocol on Stellar using Soroban smart contracts, with collateralized borrowing and oracle-based asset pricing via Chainlink.",
@@ -244,7 +276,7 @@ export const DATA = {
     {
       title: "NFXP NFT Marketplace",
       href: "https://github.com/ryzen-xp/NFXP",
-      dates: "2025",
+      dates: "Featured project",
       active: true,
       description:
         "React web application enabling users to mint ERC-721 tokens, list them for sale, and buy or sell NFTs. Implemented IPFS storage for NFT images and metadata using Solidity, OpenZeppelin, Web3.js, and Foundry.",
@@ -271,26 +303,26 @@ export const DATA = {
       video: "",
     },
     {
-      title: "Charity Chain",
-      href: "https://github.com/ryzen-xp/NGO-Crowd-Funding",
-      dates: "2025",
+      title: "Toss Backend",
+      href: "https://github.com/Trustless-OSS/Toss-Backend",
+      dates: "Featured project",
       active: true,
       description:
-        "Blockchain-based transparent crowdfunding platform for NGOs using Solidity and Hardhat. Implemented smart contracts to manage donations, fund approvals, and withdrawals.",
-      technologies: ["Solidity", "Hardhat", "JavaScript"],
+        "Rust/Axum backend with PostgreSQL and Supabase authentication to coordinate GitHub bounties, contributor wallets, and Trustless Work escrow operations. Offloaded signed GitHub webhook processing to Redis/BullMQ background jobs.",
+      technologies: ["Rust", "Axum", "PostgreSQL", "Supabase", "Redis", "BullMQ"],
       links: [
         {
           type: "Source",
-          href: "https://github.com/ryzen-xp/NGO-Crowd-Funding",
+          href: "https://github.com/Trustless-OSS/Toss-Backend",
           icon: <Icons.github className="size-3" />,
         },
         {
-          type: "Demo",
-          href: "https://charitychainxp.netlify.app/",
+          type: "API",
+          href: "https://www.api.trustless-oss.xyz",
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "/projects/charity-chain.png",
+      image: "",
       video: "",
     }
   ],

@@ -28,12 +28,12 @@ A custom pre-build pipeline (`fetch-book.js`) automatically clones, parses, and 
 - **Edge Runtime Verification**: Edge-compatible API routes ensuring fast validation.
 
 ### 🛠️ Open-Source & Project Showcase
-- **Engineering Projects**: Interactive project cards detailing architecture, tech stack, and live GitHub repositories (*Trustless-OSS*, *Alien Protocol*, *NFXP*).
+- **Engineering Projects**: Interactive project cards detailing architecture, tech stack, and live GitHub repositories (*Trustless-OSS*, *Alien Protocol*, *NFXP*, *Toss Backend*).
 - **Open-Source Contributions**: Contribution logs across Starknet, Stellar, and EVM ecosystems.
 
 ### 🎵 Entertainment & Personal Hub
 - **Spotify Integration**: Embedded player featuring current listening vibes and curated playlists.
-- **Working Blockchains**: Dedicated page covering Stellar, Starknet, Ethereum, Base, and Polygon.
+- **Working Blockchains**: Dedicated page covering Stellar, Starknet, Ethereum, Polygon, BNB Chain, and Base.
 - **Notes & Command Palette**: Built-in developer notes widget and quick search palette (`Cmd + K`).
 
 ---
@@ -124,3 +124,7 @@ A custom pre-build pipeline (`fetch-book.js`) automatically clones, parses, and 
 ---
 
 *Designed and engineered by Sandeep Chauhan © 2026*
+
+### Portfolio content
+
+Resume-backed profile, experience, skills, token standards, projects, and awards live in `src/data/resume.tsx`. The CV preview and download use `DATA.resumeUrl`, currently `/Sandeep_Chauhan_0x9_mask.pdf`. Career answers on Ask AI and the GitHub journey reuse this shared data.

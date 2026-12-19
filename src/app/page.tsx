@@ -160,6 +160,16 @@ export default function Page() {
               </BlurFade>
             ))}
           </div>
+          <BlurFade delay={BLUR_FADE_DELAY * 11}>
+            <h3 className="text-sm font-semibold mb-3">Token standards</h3>
+            <div className="flex flex-wrap gap-2">
+              {DATA.tokenStandards.map((standard) => (
+                <span key={standard} className="rounded-lg border border-border px-3 py-1 text-sm text-muted-foreground">
+                  {standard}
+                </span>
+              ))}
+            </div>
+          </BlurFade>
         </div>
       </section>
       <section id="projects">

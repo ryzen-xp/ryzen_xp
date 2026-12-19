@@ -1,51 +1,28 @@
 "use client";
 
+import { DATA } from "@/data/resume";
 import { motion } from "motion/react";
-import { CheckCircle2, GitCommit, Rocket, Database, Lock, Cpu, Globe } from "lucide-react";
+import { CheckCircle2, GitCommit, Globe } from "lucide-react";
 
 const journeySteps = [
-    {
-        title: "Cairo and Starknet",
-        description: "Started writing and testing ERC-20 and ERC-721 contracts on Starknet with Cairo, Starknet.js, and Snforge.",
-        icon: <Rocket className="w-5 h-5 text-blue-500" />,
-        date: "Phase 1"
-    },
-    {
-        title: "Gas Optimization at Altibbe",
-        description: "Cut production Solidity contract gas costs by 30% through storage layout and refactor work, then wired contracts into backend APIs.",
-        icon: <Lock className="w-5 h-5 text-green-500" />,
-        date: "Phase 2"
-    },
-    {
-        title: "OnlyDust Fellowship",
-        description: "Shipped Starknet ecosystem contracts with tighter storage design and execution patterns under OnlyDust sponsorship.",
-        icon: <Database className="w-5 h-5 text-purple-500" />,
-        date: "Phase 3"
-    },
-    {
-        title: "Trustless OSS",
-        description: "Built a GitHub-integrated USDC bounty platform on Stellar with Soroban escrow, webhooks, and a TypeScript/Axum backend.",
-        icon: <Cpu className="w-5 h-5 text-amber-500" />,
-        date: "Phase 4"
-    },
-    {
-        title: "Hackathon Award",
-        description: "Won Most Innovative Idea at Boundless x Trustless Work for the Trustless OSS bounty-release flow.",
-        icon: <CheckCircle2 className="w-5 h-5 text-emerald-500" />,
-        date: "Phase 5"
-    },
-    {
-        title: "Open Source Contributions",
-        description: "20+ months contributing smart contracts and protocol tooling across Starknet, Stellar, and EVM ecosystems.",
+    ...[...DATA.work].reverse().map(work => ({
+        title: `${work.title} — ${work.company}`,
+        description: work.description,
         icon: <Globe className="w-5 h-5 text-indigo-500" />,
-        date: "Ongoing"
-    },
-    {
-        title: "Alien Protocol",
-        description: "Building RWA-backed lending on Stellar with Soroban contracts and Chainlink oracle pricing.",
+        date: `${work.start} – ${work.end}`,
+    })),
+    ...DATA.achievements.map(award => ({
+        title: award.title,
+        description: `${award.issuer}. ${award.description}`,
+        icon: <CheckCircle2 className="w-5 h-5 text-emerald-500" />,
+        date: award.date,
+    })),
+    ...DATA.projects.filter(project => project.title === "Alien Protocol" || project.title === "Toss Backend").map(project => ({
+        title: project.title,
+        description: project.description,
         icon: <GitCommit className="w-5 h-5 text-pink-500" />,
-        date: "Present"
-    }
+        date: project.dates,
+    })),
 ];
 
 export function EngineeringJourney() {

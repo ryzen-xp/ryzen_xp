@@ -5,12 +5,12 @@ import type { Metadata } from "next";
 import { DATA } from "@/data/resume";
 
 export const metadata: Metadata = {
-  title: `Resume | ${DATA.name}`,
+  title: "Resume",
   description: `Curriculum Vitae and background of ${DATA.name}.`,
 };
 
 const BLUR_FADE_DELAY = 0.04;
-const RESUME_PDF = "/Sandeep_Chauhan_0x8_masked.pdf";
+const RESUME_PDF = DATA.resumeUrl;
 
 export default function ResumePage() {
   return (

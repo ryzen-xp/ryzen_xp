@@ -7,15 +7,15 @@ import { Plus } from "lucide-react";
 const FAQS = [
     {
         question: "How quickly do you reply?",
-        answer: "I aim to respond to all inquiries within 24 hours. For urgent matters, feel free to reach out via LinkedIn or Twitter."
+        answer: "I aim to respond to all inquiries within 24 hours. For urgent matters, feel free to reach out via LinkedIn."
     },
     {
         question: "Do you accept freelance work?",
-        answer: "Yes! I occasionally take on freelance projects that align with my skills and interests, particularly in web development and AI integrations."
+        answer: "Yes! I occasionally take on freelance projects that align with my skills and interests, particularly in smart contracts, blockchain integrations, and backend systems."
     },
     {
-        question: "Are you open to internships?",
-        answer: "Absolutely. I am actively looking for software engineering internships where I can learn from experienced teams and contribute to impactful products."
+        question: "What kind of work do you focus on?",
+        answer: "My focus is smart contracts and production backend systems across Stellar, Starknet, and EVM, using Rust, Cairo, Solidity, and TypeScript."
     },
     {
         question: "Can I collaborate with you?",
